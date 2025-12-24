@@ -10,14 +10,14 @@
   };
 
   outputs = { self, nixpkgs, comin, ... }@inputs: {
-	nixosConfigurations.k3s-controlPlane = nixpkgs.lib.nixosSystem {
+	nixosConfigurations.fu-node-1 = nixpkgs.lib.nixosSystem {
 		system = "x86_64-linux";
 		modules = [
       comin.nixosModules.comin
           ({...}: {
             services.comin = {
               enable = true;
-              hostname = "k3s-controlplane";
+              hostname = "fu-node-1";
               remotes = [{
                 name = "origin";
                 url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
