@@ -54,6 +54,9 @@
     description = "blau";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnx/ZGyG6ED/Pe1SUWEDeGhuAl5PV6thdet6Pu9p55z blau@blau-pc"
+    ];
   };
 
   # Allow unfree packages
@@ -64,7 +67,10 @@
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
+    btop
+    htop
     screenfetch
+
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
