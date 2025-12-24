@@ -1,0 +1,71 @@
+{
+  description = "A very basic flake";
+
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs?ref=25.11";
+    comin = {
+      url = "github:nlewo/comin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
+  outputs = { self, nixpkgs, comin, ... }@inputs: {
+	nixosConfigurations.k3s-controlPlane = nixpkgs.lib.nixosSystem {
+		system = "x86_64-linux";
+		modules = [
+      comin.nixosModules.comin
+          ({...}: {
+            services.comin = {
+              enable = true;
+              hostname = "k3s-controlplane";
+              remotes = [{
+                name = "origin";
+                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                branches.main.name = "main";
+              }];
+            };
+          })
+			./controlplane/configuration.nix
+		];
+
+ 	};
+	nixosConfigurations.k3s-node1 = nixpkgs.lib.nixosSystem {
+		system = "x86_64-linux";
+		modules = [
+      comin.nixosModules.comin
+          ({...}: {
+            services.comin = {
+              enable = true;
+              hostname = "k3s-node1";
+              remotes = [{
+                name = "origin";
+                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                branches.main.name = "main";
+              }];
+            };
+          })
+			./node1/configuration.nix
+		];
+
+ 	};
+	nixosConfigurations.k3s-node2 = nixpkgs.lib.nixosSystem {
+		system = "x86_64-linux";
+		modules = [
+      comin.nixosModules.comin
+          ({...}: {
+            services.comin = {
+              enable = true;
+              hostname = "k3s-node2";
+              remotes = [{
+                name = "origin";
+                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                branches.main.name = "main";
+              }];
+            };
+          })
+			./node2/configuration.nix
+		];
+
+ 	};
+  };
+}
