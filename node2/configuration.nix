@@ -100,5 +100,17 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.11"; # Did you read the comment?
+  networking = {
+    interfaces = {
+      enp0s20f0u2c2.ipv4.addresses = [{
+        address = "192.168.1.174";
+        prefixLength = 24;
+      }];
 
+    };
+    defaultGateway = {
+        address = "192.168.1.1";
+        interface = "enp0s20f0u2c2";
+    };
+  };
 }
