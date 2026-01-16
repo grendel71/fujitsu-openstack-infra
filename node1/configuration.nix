@@ -17,6 +17,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "fu-node-3"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.networkmanager.insertNameservers = [ "192.168.1.1" ];
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
