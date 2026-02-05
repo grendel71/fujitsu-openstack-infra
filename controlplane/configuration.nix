@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./k3s.nix
+      ../seaweed.nix
     ];
 
   # Bootloader.
@@ -112,6 +113,38 @@
     defaultGateway = {
         address = "192.168.1.1";
         interface = "enp0s20f0u2c2";
+    };
+  };
+
+
+  services.seaweedfs.clusters.default = {
+    package = pkgs.seaweedfs;
+
+    masters.main = {
+      openFirewall = true;
+      ip = "seaweed.local.grendel71.net"; # This is what shows up in the links
+      mdir = "/var/lib/seaweedfs/master/main";
+      volumePreallocate = true;
+
+      defaultReplication = {
+        dataCenter = 0;
+        rack = 0;
+        server = 0;
+      };
+    };
+    filers.main = {
+      openFirewall = true;
+      dataCenter = "home";
+      encryptVolumeData = false;
+      ip = "seaweed.local.grendel71.net";
+      peers = [ ];
+
+      master = [ # this is actually in cluster.masters that I import in the real file
+        {
+          ip = "seaweed.local.grendel71.net";
+          port = 9333;
+        }
+      ];
     };
   };
 }

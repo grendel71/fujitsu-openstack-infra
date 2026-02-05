@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./k3s.nix
+      ../seaweed.nix
     ];
 
   # Bootloader.
@@ -112,6 +113,29 @@
     defaultGateway = {
         address = "192.168.1.1";
         interface = "enp0s20f0u2c2";
+    };
+  };
+
+
+  services.seaweedfs.clusters.default = {
+    package = pkgs.seaweedfs;
+
+    volumes.${config.networking.hostName} = {
+      openFirewall = true;
+      dataCenter = "home";
+      rack = config.networking.hostName;
+      ip = "${config.networking.hostName}.home";
+      dir = [ "/home/blau/seaweedfs" ];
+      disk = [ "hdd" ]; # Replication gets screwy if these don't match
+      max = [ 0 ];
+      port = 9334;
+
+      mserver = [
+        {
+          ip = "192.168.1.176";
+          port = 9333;
+        }
+      ];
     };
   };
 }
