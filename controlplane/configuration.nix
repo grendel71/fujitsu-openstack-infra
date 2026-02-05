@@ -74,6 +74,7 @@
     screenfetch
     git
     fluxcd
+    seaweedfs
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -145,6 +146,8 @@
           port = 9333;
         }
       ];
+      s3.enable = true;
+      s3.port = 8333;
     };
   };
 }
