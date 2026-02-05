@@ -151,6 +151,7 @@
       s3."cert.file" = "/home/blau/cert.pem";
       s3."key.file" = "/home/blau/key.pem";
       s3.domainName = [ "seaweed.local.grendel71.net" ];
+      s3.config = "/home/blau/s3.json";
     };
   };
 }
