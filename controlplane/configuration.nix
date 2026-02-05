@@ -148,6 +148,9 @@
       ];
       s3.enable = true;
       s3.port = 8333;
+      s3."cert.file" = "/home/blau/cert.pem";
+      s3."key.file" = "/home/blau/key.pem";
+      s3.domainName = [ "seaweed.local.grendel71.net" ];
     };
   };
 }
