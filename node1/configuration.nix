@@ -126,7 +126,7 @@
       rack = config.networking.hostName;
       ip = "${config.networking.hostName}.home";
       dir = [ "/home/blau/seaweedfs" ];
-      disk = [ "hdd" ]; # Replication gets screwy if these don't match
+      disk = [ "ssd" ]; # Replication gets screwy if these don't match
       max = [ 0 ];
       port = 9334;
 
