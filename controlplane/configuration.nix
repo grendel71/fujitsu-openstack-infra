@@ -9,7 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./k3s.nix
-      ../seaweed.nix
+      #../seaweed.nix
     ];
 
   # Bootloader.
@@ -54,7 +54,7 @@
   users.users.blau = {
     isNormalUser = true;
     description = "blau";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker"];
     packages = with pkgs; [];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnx/ZGyG6ED/Pe1SUWEDeGhuAl5PV6thdet6Pu9p55z blau@blau-pc"
@@ -117,41 +117,5 @@
     };
   };
 
-
-  services.seaweedfs.clusters.default = {
-    package = pkgs.seaweedfs;
-
-    masters.main = {
-      openFirewall = true;
-      ip = "seaweed.local.grendel71.net"; # This is what shows up in the links
-      mdir = "/var/lib/seaweedfs/master/main";
-      volumePreallocate = true;
-
-      defaultReplication = {
-        dataCenter = 0;
-        rack = 0;
-        server = 0;
-      };
-    };
-    filers.main = {
-      openFirewall = true;
-      dataCenter = "home";
-      encryptVolumeData = false;
-      ip = "seaweed.local.grendel71.net";
-      peers = [ ];
-
-      master = [ # this is actually in cluster.masters that I import in the real file
-        {
-          ip = "seaweed.local.grendel71.net";
-          port = 9333;
-        }
-      ];
-      s3.enable = true;
-      s3.port = 8333;
-      s3."cert.file" = "/home/blau/cert.pem";
-      s3."key.file" = "/home/blau/key.pem";
-      s3.domainName = [ "seaweed.local.grendel71.net" ];
-      s3.config = "/home/blau/s3.json";
-    };
-  };
+  virtualisation.docker.enable = true;
 }

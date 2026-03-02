@@ -9,6 +9,10 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./k3s.nix
+<<<<<<< HEAD
+=======
+      #../seaweed.nix
+>>>>>>> d12bd92f06842557dbca4f0e11b045dc1adfbb98
     ];
 
   # Bootloader.
@@ -54,7 +58,7 @@
   users.users.blau = {
     isNormalUser = true;
     description = "blau";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker"];
     packages = with pkgs; [];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFnx/ZGyG6ED/Pe1SUWEDeGhuAl5PV6thdet6Pu9p55z blau@blau-pc"
