@@ -9,10 +9,6 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./k3s.nix
-<<<<<<< HEAD
-=======
-      #../seaweed.nix
->>>>>>> d12bd92f06842557dbca4f0e11b045dc1adfbb98
     ];
 
   # Bootloader.
