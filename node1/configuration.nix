@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./k3s.nix
     ];
 
   # Bootloader.
@@ -17,11 +16,13 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "fu-node-3"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-  networking.networkmanager.insertNameservers = [ "192.168.1.1" ];
+  
+#networking.networkmanager.insertNameservers = [ "192.168.1.1" ];
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  networking.networkmanager.dhcp = "dhcpcd";
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -101,17 +102,4 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.11"; # Did you read the comment?
-  networking = {
-    interfaces = {
-      enp0s20f0u2c2.ipv4.addresses = [{
-        address = "192.168.1.171";
-        prefixLength = 24;
-      }];
-
-    };
-    defaultGateway = {
-        address = "192.168.1.1";
-        interface = "enp0s20f0u2c2";
-    };
-  };
 }

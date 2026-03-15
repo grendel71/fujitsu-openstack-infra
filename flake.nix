@@ -20,7 +20,7 @@
               hostname = "fu-node-1";
               remotes = [{
                 name = "origin";
-                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                url = "https://github.com/grendel71/fujitsu-openstack-infra.git";
                 branches.main.name = "main";
               }];
             };
@@ -39,7 +39,7 @@
               hostname = "k3s-node1";
               remotes = [{
                 name = "origin";
-                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                url = "https://github.com/grendel71/fujitsu-openstack-infra.git";
                 branches.main.name = "main";
               }];
             };
@@ -58,7 +58,7 @@
               hostname = "k3s-node2";
               remotes = [{
                 name = "origin";
-                url = "https://gitea.local.grendel71.net/grendel71/k8s.git";
+                url = "https://github.com/grendel71/fujitsu-openstack-infra.git";
                 branches.main.name = "main";
               }];
             };

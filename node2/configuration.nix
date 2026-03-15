@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./k3s.nix
     ];
 
   # Bootloader.
@@ -17,6 +16,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   networking.hostName = "fu-node-2"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.networkmanager.dhcp = "dhcpcd";
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -86,7 +86,7 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
-  networking.networkmanager.insertNameservers = [ "192.168.1.1" ];
+  #networking.networkmanager.insertNameservers = [ "192.168.1.1" ];
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
@@ -100,18 +100,5 @@
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "25.11"; # Did you read the comment?
-  networking = {
-    interfaces = {
-      enp0s20f0u2c2.ipv4.addresses = [{
-        address = "192.168.1.174";
-        prefixLength = 24;
-      }];
-
-    };
-    defaultGateway = {
-        address = "192.168.1.1";
-        interface = "enp0s20f0u2c2";
-    };
-  };
 
 }
