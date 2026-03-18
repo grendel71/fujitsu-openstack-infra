@@ -2,16 +2,20 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=25.11";
-    comin = {
-      url = "github:nlewo/comin";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    comin.url = "github:nlewo/comin";
+    comin.inputs.nixpkgs.follows = "nixpkgs";
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
+    nixos-facter-modules.url = "github:numtide/nixos-facter-modules";
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { self, nixpkgs, comin, ... }@inputs: {
+  outputs = { self, nixpkgs, comin, nixos-facter-modules, sops-nix, disko, ... }@inputs: {
 	nixosConfigurations.fu-node-1 = nixpkgs.lib.nixosSystem {
 		system = "x86_64-linux";
+		specialArgs = { inherit inputs; };
 		modules = [
       comin.nixosModules.comin
           ({...}: {
@@ -26,11 +30,14 @@
             };
           })
 			./controlplane/configuration.nix
+      ./common
+      sops-nix.nixosModules.sops
 		];
 
  	};
 	nixosConfigurations.k3s-node1 = nixpkgs.lib.nixosSystem {
 		system = "x86_64-linux";
+		specialArgs = { inherit inputs; };
 		modules = [
       comin.nixosModules.comin
           ({...}: {
@@ -45,11 +52,14 @@
             };
           })
 			./node1/configuration.nix
+      ./common
+      sops-nix.nixosModules.sops
 		];
 
  	};
 	nixosConfigurations.k3s-node2 = nixpkgs.lib.nixosSystem {
 		system = "x86_64-linux";
+		specialArgs = { inherit inputs; };
 		modules = [
       comin.nixosModules.comin
           ({...}: {
@@ -64,8 +74,34 @@
             };
           })
 			./node2/configuration.nix
+      ./common
+      sops-nix.nixosModules.sops
 		];
 
  	};
-  };
+  nixosConfigurations.nodeDell = nixpkgs.lib.nixosSystem {
+		system = "x86_64-linux";
+		specialArgs = { inherit inputs; };
+		modules = [
+      comin.nixosModules.comin
+          ({...}: {
+            services.comin = {
+              enable = true;
+              hostname = "nodeDell";
+              remotes = [{
+                name = "origin";
+                url = "https://github.com/grendel71/fujitsu-openstack-infra.git";
+                branches.main.name = "main";
+              }];
+            };
+          })
+			./nodeDell/configuration.nix
+      ./nodeDell/hardware-configuration.nix
+      ./common
+      sops-nix.nixosModules.sops
+
+		];
+
+ 	};
+};
 }
