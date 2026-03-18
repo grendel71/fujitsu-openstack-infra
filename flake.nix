@@ -99,6 +99,32 @@
       ./nodeDell/hardware-configuration.nix
       ./common
       sops-nix.nixosModules.sops
+      disko.nixosModules.disko
+
+		];
+
+ 	};
+  nixosConfigurations.computeNode1 = nixpkgs.lib.nixosSystem {
+		system = "x86_64-linux";
+		specialArgs = { inherit inputs; };
+		modules = [
+      comin.nixosModules.comin
+          ({...}: {
+            services.comin = {
+              enable = true;
+              hostname = "computeNode1";
+              remotes = [{
+                name = "origin";
+                url = "https://github.com/grendel71/fujitsu-openstack-infra.git";
+                branches.main.name = "main";
+              }];
+            };
+          })
+			./computeNode1/configuration.nix
+      ./computeNode1/hardware-configuration.nix
+      ./common
+      sops-nix.nixosModules.sops
+      disko.nixosModules.disko
 
 		];
 

@@ -38,11 +38,11 @@
         content = {
           type = "gpt";
           partitions = {
-            zfs = {
+            lvm = {
               size = "100%";
               content = {
-                type = "zfs";
-                pool = "openstack-pool";
+                type = "lvm_pv";
+                vg = "openstack-pool";
               };
             };
           };
@@ -55,11 +55,11 @@
         content = {
           type = "gpt";
           partitions = {
-            zfs = {
+            lvm = {
               size = "100%";
               content = {
-                type = "zfs";
-                pool = "openstack-pool";
+                type = "lvm_pv";
+                vg = "openstack-pool";
               };
             };
           };
@@ -67,20 +67,20 @@
       };
     };
 
-    zpool = {
+    lvm_vg = {
       openstack-pool = {
-        type = "zpool";
-        # Two disks of different sizes (500GB + 1TB); using mirror sacrifices
-        # half the larger disk but provides redundancy. Change to "" for a stripe.
-        mode = "mirror";
-        options = {
-          ashift = "12";
+        type = "lvm_vg";
+        lvs = {
+          openstack = {
+            size = "100%FREE";
+            content = {
+              type = "filesystem";
+              format = "ext4";
+              mountpoint = "/openstack-pool";
+              mountOptions = [ "defaults" ];
+            };
+          };
         };
-        rootFsOptions = {
-          compression = "lz4";
-          "com.sun:auto-snapshot" = "false";
-        };
-        mountpoint = "/openstack-pool";
       };
     };
   };
